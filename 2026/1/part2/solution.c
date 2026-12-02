@@ -6,7 +6,7 @@
 #define HISTOGRAM_SIZE 1024
 #define READ_CHUNK_SIZE 8192
 #define IDS_WANTED_COUNT 3
-#define ALEN(v) (sizeof(v)/sizeof(v[0]))
+#define ARRAY_LEN(v) (sizeof(v)/sizeof(v[0]))
 
 int read_entire_file(char *buf, FILE *file)
 {
@@ -83,14 +83,14 @@ int main(void)
     }
     int numbers_cpy[sizeof(numbers)];
     memcpy(numbers_cpy, numbers, sizeof(numbers));
-    qsort(numbers, ALEN(numbers), sizeof(int), intcmp);
+    qsort(numbers, ARRAY_LEN(numbers), sizeof(int), intcmp);
     size_t numbers_start = 0;
-    for (size_t i = 0; i < ALEN(numbers); i++) {
+    for (size_t i = 0; i < ARRAY_LEN(numbers); i++) {
         if (numbers[i] == 0) numbers_start++;
     }
     int result = 1;
     for (size_t i = 0; i < IDS_WANTED_COUNT; i++) {
-        for (size_t j = 0; j < ALEN(numbers_cpy); j++) {
+        for (size_t j = 0; j < ARRAY_LEN(numbers_cpy); j++) {
             if (numbers_cpy[j] == numbers[i+numbers_start]) {
                 result *= j;
                 // invalidate an already seen result. Tried to figure out a

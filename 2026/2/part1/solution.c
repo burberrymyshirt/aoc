@@ -50,8 +50,7 @@ int main(void)
     size_t result = 0;
     for (size_t i = 0; i < program_count; i++) {
         char instruction = program[i];
-        size_t steps_taken = 0;
-        for (;;steps_taken++) {
+        for (size_t steps_taken = 0; ;steps_taken++) {
             size_t wi = (result + steps_taken) % (waypoints_count);
             char waypoint = waypoints[wi];
             if (instruction == waypoint && result + steps_taken != result) {
